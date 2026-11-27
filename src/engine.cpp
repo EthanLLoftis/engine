@@ -6,20 +6,22 @@
 #include <SFML/Graphics.hpp>
 #include <vector>
 
-sf::RenderWindow Engine::init() {
-    std::cout << "Initializing..." << "\n";
-    sf::RenderWindow window(sf::VideoMode({800, 600}), "Game Engine", sf::Style::Default, sf::State::Windowed);
+// sf::RenderWindow Engine::init() {
+//     std::cout << "Initializing..." << "\n";
+//     sf::RenderWindow window(sf::VideoMode({800, 600}), "Game Engine", sf::Style::Default, sf::State::Windowed);
 
-    // window.setVerticalSyncEnabled(true);
-    // run at 60 fps
-    window.setFramerateLimit(60);
+//     // window.setVerticalSyncEnabled(true);
+//     // run at 60 fps
+//     window.setFramerateLimit(60);
 
-    return window;
-}
+//     return window;
+// }
 
-bool Engine::projOutBounds(Projectile proj, sf::RenderWindow * window){
+Engine::Engine(sf::RenderWindow * window) : _window(window) {};
+
+bool Engine::projOutBounds(Projectile proj){
     sf::FloatRect bounds = proj.shape.getGlobalBounds();
-    sf::Vector2u winSize = window->getSize();
+    sf::Vector2u winSize = _window->getSize();
 
     return bounds.position.x < 0.f ||
            bounds.position.x + bounds.size.x > static_cast<float>(winSize.x) ||
@@ -50,7 +52,7 @@ void Engine::handleUserInput(sf::Transformable * player) {
     }
 }
 
-void Engine::loop(sf::RenderWindow window) {
+void Engine::loop() {
     std::cout << "Starting game engine." << "\n";
 
     Character player(false, "Ethan", sf::RectangleShape({20.0f, 60.0f}));
@@ -61,13 +63,13 @@ void Engine::loop(sf::RenderWindow window) {
 
     const float PROJECTILE_SPEED = 600.f; 
 
-    while(window.isOpen()) {
+    while(_window->isOpen()) {
         float dt = clock.restart().asSeconds();
-        while (const std::optional event = window.pollEvent())
+        while (const std::optional event = _window->pollEvent())
         {
             if (event->is<sf::Event::Closed>())
             {
-                window.close();
+                _window->close();
             }
 
             Engine::handleUserInput(&player.sprite);
@@ -88,18 +90,18 @@ void Engine::loop(sf::RenderWindow window) {
 
         }
 
-        window.clear();
+        _window->clear();
         for (auto it = projectiles.begin(); it != projectiles.end() && !projectiles.empty(); ++it){
-            if (Engine::projOutBounds(*it, &window)) {
+            if (Engine::projOutBounds(*it)) {
                 it = projectiles.erase(it);
                 std::cout << "projectile count: " << projectiles.size() << "\n";
             }
             it->shape.move(it->vel * PROJECTILE_SPEED * dt);
-            window.draw(it->shape);
+            _window->draw(it->shape);
         }
 
-        window.draw(player.sprite);
+        _window->draw(player.sprite);
 
-        window.display();
+        _window->display();
     }
 }

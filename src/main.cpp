@@ -3,10 +3,13 @@
 #include <iostream>
 
 int main(void) {
+
+   sf::RenderWindow window(sf::VideoMode({800, 600}), "Game Engine", sf::Style::Default, sf::State::Windowed);
+
    std::cout << "GAME ENGINE" << "\n";
 
-   Engine e;
+   Engine e(&window);
 
 
-   e.loop(e.init());
+   e.loop();
 }

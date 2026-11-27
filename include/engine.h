@@ -4,12 +4,15 @@
 #include <SFML/Graphics.hpp>
 
 class Engine {
+  private:
+    sf::RenderWindow * _window;
+
   public:
-    sf::RenderWindow init();
-    
-    void loop(sf::RenderWindow window);
+    Engine(sf::RenderWindow * window);
+
+    void loop();
 
     void handleUserInput(sf::Transformable * player);
 
-    bool projOutBounds(Projectile proj, sf::RenderWindow * window);
+    bool projOutBounds(Projectile proj);
 };
