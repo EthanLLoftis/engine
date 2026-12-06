@@ -2,20 +2,14 @@
 
 #include <SFML/Graphics.hpp>
 
-Character::Character(bool npc, std::string name, sf::RectangleShape sprite) : npc(npc), name(name), sprite(sprite) {};
- 
-void Character::attack() {
-    std::cout << "Attacking..." << "\n";
-};
+Character::Character(sf::RectangleShape sprite, sf::RenderWindow * window) :  sprite(sprite), _window(window) {};
 
-void Character::block() {
-    std::cout << "Blocking..." << "\n";
-};
+void Character::draw() {
+    _window->draw(this->sprite);
+}
 
-void Character::setName(std::string name) {
-    this->name = name;
-};
+Projectile::Projectile(sf::RenderWindow * window) :  _window(window) {};
 
-std::string Character::getName() {
-    return this->name;
-};
+void Projectile::draw() {
+    _window->draw(this->sprite);
+}

@@ -3,23 +3,29 @@
 #include <iostream>
 #include <SFML/Graphics.hpp>
 
-class Character  {
+#include "gameObject.h"
+
+class Character : public GameObject {
     private:
-        bool npc{true};
-        std::string name{""};
+    sf::RenderWindow * _window;
 
     public:
         sf::RectangleShape sprite;
 
-        Character(bool npc, std::string name, sf::RectangleShape sprite);
+        Character(sf::RectangleShape sprite, sf::RenderWindow * window);
 
-        void attack();
-        void block();
-        std::string getName();
-        void setName(std::string name);
+        void draw();
 };
 
-struct Projectile {
-    sf::CircleShape shape;
-    sf::Vector2f vel;
+class Projectile : public GameObject {
+    private:
+    sf::RenderWindow * _window;
+
+    public:
+        Projectile( sf::RenderWindow * window);
+
+        sf::CircleShape sprite;
+        sf::Vector2f vel;
+        
+        void draw();
 };

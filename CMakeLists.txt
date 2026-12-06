@@ -14,6 +14,7 @@ target_sources(enginelib
     PRIVATE
         src/engine.cpp
         src/character.cpp
+        src/enemy.cpp
     PUBLIC
         FILE_SET HEADERS
         BASE_DIRS
@@ -21,6 +22,9 @@ target_sources(enginelib
         FILES
             include/engine.h
             include/character.h
+            include/enemy.h
+            include/gameObject.h
+            include/objectManager.h
 )
 
 find_package(SFML REQUIRED)
