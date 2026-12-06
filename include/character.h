@@ -22,7 +22,7 @@ class Projectile : public GameObject {
     sf::RenderWindow * _window;
 
     public:
-        Projectile( sf::RenderWindow * window);
+        Projectile( sf::RenderWindow * window, sf::Vector2f start, sf::Vector2f vel);
 
         sf::CircleShape sprite;
         sf::Vector2f vel;
