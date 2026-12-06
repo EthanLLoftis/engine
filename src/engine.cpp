@@ -67,13 +67,7 @@ void Engine::loop() {
             if (const auto* keyReleased = event->getIf<sf::Event::KeyReleased>()) {
                 // Check which key was released using .code or .scancode
                 if (keyReleased->code == sf::Keyboard::Key::Space) {
-                    Projectile proj(_window);
-                    proj.sprite.setRadius(20.0f);
-                    proj.sprite.setFillColor(sf::Color::Yellow);
-                    proj.sprite.setPosition(_objectManager->player->sprite.getPosition());
-                    proj.vel = {0.0f, -1.0f};
-                    
-                    _objectManager->projectiles.push_back(std::make_unique<Projectile>(proj));
+                    _objectManager->projectiles.push_back(std::make_unique<Projectile>(_window, _objectManager->player->sprite.getPosition(), sf::Vector2f(0.0f, -1.0f)));
                     std::cout << "projectile count: " << _objectManager->projectiles.size() << "\n";
                 }
             }
@@ -86,9 +80,10 @@ void Engine::loop() {
             if (Engine::projOutBounds(*(*it))) {
                 it = _objectManager->projectiles.erase(it);
                 std::cout << "projectile count: " << _objectManager->projectiles.size() << "\n";
+                continue;
             }
             (*it)->sprite.move((*it)->vel * PROJECTILE_SPEED * dt);
-            _window->draw((*it)->sprite);
+            (*it)->draw();
         }
 
         for (auto it = _objectManager->objects.begin(); it != _objectManager->objects.end() && !_objectManager->objects.empty(); ++it){
