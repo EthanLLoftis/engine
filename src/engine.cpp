@@ -8,11 +8,11 @@
 #include <SFML/Graphics.hpp>
 #include <vector>
 
-Engine::Engine(sf::RenderWindow * window, ObjectManager * objectManager) : _window(window), _objectManager(objectManager) {}
+Engine::Engine(sf::RenderWindow& window, ObjectManager& objectManager) : _window(window), _objectManager(objectManager) {}
 
 bool Engine::projOutBounds(Projectile proj){
     sf::FloatRect bounds = proj.sprite.getGlobalBounds();
-    sf::Vector2u winSize = _window->getSize();
+    sf::Vector2u winSize = _window.getSize();
 
     return bounds.position.x < 0.f ||
            bounds.position.x + bounds.size.x > static_cast<float>(winSize.x) ||
@@ -46,52 +46,52 @@ void Engine::handleUserInput(sf::Transformable * player) {
 void Engine::loop() {
     std::cout << "Starting game engine." << "\n";
     
-    _objectManager->player = std::make_unique<Character>(sf::RectangleShape({20.0f, 60.0f}), _window);
-    _objectManager->objects.push_back(std::make_unique<Enemy>(sf::RectangleShape({20.0f, 60.0f}), _window));
+    _objectManager.player = std::make_unique<Character>(sf::RectangleShape({20.0f, 60.0f}), _window);
+    _objectManager.objects.push_back(std::make_unique<Enemy>(sf::RectangleShape({20.0f, 60.0f}), _window));
 
     sf::Clock clock;
 
     const float PROJECTILE_SPEED = 600.f; 
 
-    while(_window->isOpen()) {
+    while(_window.isOpen()) {
         float dt = clock.restart().asSeconds();
-        while (const std::optional event = _window->pollEvent())
+        while (const std::optional event = _window.pollEvent())
         {
             if (event->is<sf::Event::Closed>())
             {
-                _window->close();
+                _window.close();
             }
 
-            Engine::handleUserInput(&_objectManager->player->sprite);
+            Engine::handleUserInput(&_objectManager.player->sprite);
 
             if (const auto* keyReleased = event->getIf<sf::Event::KeyReleased>()) {
                 // Check which key was released using .code or .scancode
                 if (keyReleased->code == sf::Keyboard::Key::Space) {
-                    _objectManager->projectiles.push_back(std::make_unique<Projectile>(_window, _objectManager->player->sprite.getPosition(), sf::Vector2f(0.0f, -1.0f)));
-                    std::cout << "projectile count: " << _objectManager->projectiles.size() << "\n";
+                    _objectManager.projectiles.push_back(std::make_unique<Projectile>(_window, _objectManager.player->sprite.getPosition(), sf::Vector2f(0.0f, -1.0f)));
+                    std::cout << "projectile count: " << _objectManager.projectiles.size() << "\n";
                 }
             }
 
         }
 
-        _window->clear();
+        _window.clear();
         
-        for (auto it = _objectManager->projectiles.begin(); it != _objectManager->projectiles.end() && !_objectManager->projectiles.empty(); ++it){
+        for (auto it = _objectManager.projectiles.begin(); it != _objectManager.projectiles.end() && !_objectManager.projectiles.empty(); ++it){
             if (Engine::projOutBounds(*(*it))) {
-                it = _objectManager->projectiles.erase(it);
-                std::cout << "projectile count: " << _objectManager->projectiles.size() << "\n";
+                it = _objectManager.projectiles.erase(it);
+                std::cout << "projectile count: " << _objectManager.projectiles.size() << "\n";
                 continue;
             }
             (*it)->sprite.move((*it)->vel * PROJECTILE_SPEED * dt);
             (*it)->draw();
         }
 
-        for (auto it = _objectManager->objects.begin(); it != _objectManager->objects.end() && !_objectManager->objects.empty(); ++it){
+        for (auto it = _objectManager.objects.begin(); it != _objectManager.objects.end() && !_objectManager.objects.empty(); ++it){
             (*it)->draw();
         }
 
-        _objectManager->player->draw();
+        _objectManager.player->draw();
 
-        _window->display();
+        _window.display();
     }
 }

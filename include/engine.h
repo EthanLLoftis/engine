@@ -6,11 +6,11 @@
 
 class Engine {
   private:
-    sf::RenderWindow * _window;
-    ObjectManager * _objectManager;
+    sf::RenderWindow& _window;
+    ObjectManager& _objectManager;
 
   public:
-    Engine(sf::RenderWindow * window, ObjectManager * objectManager);
+    Engine(sf::RenderWindow& window, ObjectManager& objectManager);
 
     void loop();
 
