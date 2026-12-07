@@ -20,8 +20,15 @@ class engineRecipe(ConanFile):
     # Sources are located in the same place as this recipe, copy them to the recipe
     exports_sources = "CMakeLists.txt", "src/*"
 
+    options = {"unit_tests": [True, False]}
+
+    default_options = {"unit_tests": False}
+
     def requirements(self):
         self.requires("sfml/3.0.2")
+
+    def build_requirements(self):
+        self.test_requires("gtest/1.17.0")
 
     def layout(self):
         cmake_layout(self)
@@ -36,6 +43,9 @@ class engineRecipe(ConanFile):
         cmake = CMake(self)
         cmake.configure()
         cmake.build()
+
+        if self.options.unit_tests:
+            cmake.test()
 
     def package(self):
         cmake = CMake(self)

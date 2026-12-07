@@ -43,3 +43,13 @@ install(TARGETS engine DESTINATION "."
         ARCHIVE DESTINATION lib
         LIBRARY DESTINATION lib
         )
+
+include(CTest)
+
+# no need to set toolchain variable in conan.
+# this variable is ON by default
+# tests are only ran if conan option unit_tests=True is set
+if(BUILD_TESTING)
+    enable_testing()
+    add_subdirectory(test)
+endif()
