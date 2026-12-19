@@ -10,36 +10,41 @@
 
 Engine::Engine(sf::RenderWindow& window, ObjectManager& objectManager) : _window(window), _objectManager(objectManager) {}
 
-bool Engine::projOutBounds(Projectile proj){
-    sf::FloatRect bounds = proj.sprite.getGlobalBounds();
-    sf::Vector2u winSize = _window.getSize();
+void Engine::handleInput(sf::Transformable& player) {
+    while (const std::optional event = _window.pollEvent()) {
 
-    return bounds.position.x < 0.f ||
-           bounds.position.x + bounds.size.x > static_cast<float>(winSize.x) ||
-           bounds.position.y < 0.f ||
-           bounds.position.y + bounds.size.y > static_cast<float>(winSize.y);
+        if (event->is<sf::Event::Closed>())
+        {
+            _window.close();
+        }
 
-}
+        if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
+        {
+            player.move({-1.0*10,0});
+        }
 
-void Engine::handleUserInput(sf::Transformable * player) {
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
-    {
-        player->move({-1.0*10,0});
-    }
+        if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right))
+        {
+            player.move({1.0*10,0});
+        }
 
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right))
-    {
-        player->move({1.0*10,0});
-    }
+        if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up))
+        {
+            player.move({0,-1.0*10});
+        }
 
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up))
-    {
-        player->move({0,-1.0*10});
-    }
+        if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down))
+        {
+            player.move({0,1.0*10});
+        }
 
-    if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down))
-    {
-        player->move({0,1.0*10});
+        if (const auto* keyReleased = event->getIf<sf::Event::KeyReleased>()) {
+            // Check which key was released using .code or .scancode
+            if (keyReleased->code == sf::Keyboard::Key::Space) {
+                _objectManager.projectiles.push_back(std::make_unique<Projectile>(_window, _objectManager.player->sprite.getPosition(), sf::Vector2f(0.0f, -1.0f)));
+                std::cout << "projectile count: " << _objectManager.projectiles.size() << "\n";
+            }
+        }
     }
 }
 
@@ -51,44 +56,16 @@ void Engine::loop() {
 
     sf::Clock clock;
 
-    const float PROJECTILE_SPEED = 600.f; 
-
     while(_window.isOpen()) {
         float dt = clock.restart().asSeconds();
-        while (const std::optional event = _window.pollEvent())
-        {
-            if (event->is<sf::Event::Closed>())
-            {
-                _window.close();
-            }
 
-            Engine::handleUserInput(&_objectManager.player->sprite);
-
-            if (const auto* keyReleased = event->getIf<sf::Event::KeyReleased>()) {
-                // Check which key was released using .code or .scancode
-                if (keyReleased->code == sf::Keyboard::Key::Space) {
-                    _objectManager.projectiles.push_back(std::make_unique<Projectile>(_window, _objectManager.player->sprite.getPosition(), sf::Vector2f(0.0f, -1.0f)));
-                    std::cout << "projectile count: " << _objectManager.projectiles.size() << "\n";
-                }
-            }
-
-        }
+        Engine::handleInput(_objectManager.player->sprite);
 
         _window.clear();
-        
-        for (auto it = _objectManager.projectiles.begin(); it != _objectManager.projectiles.end() && !_objectManager.projectiles.empty(); ++it){
-            if (Engine::projOutBounds(*(*it))) {
-                it = _objectManager.projectiles.erase(it);
-                std::cout << "projectile count: " << _objectManager.projectiles.size() << "\n";
-                continue;
-            }
-            (*it)->sprite.move((*it)->vel * PROJECTILE_SPEED * dt);
-            (*it)->draw();
-        }
 
-        for (auto it = _objectManager.objects.begin(); it != _objectManager.objects.end() && !_objectManager.objects.empty(); ++it){
-            (*it)->draw();
-        }
+        _objectManager.drawProjectiles(_window, dt);
+
+        _objectManager.drawGameObjects();
 
         _objectManager.player->draw();
 

@@ -10,7 +10,7 @@ int main(void) {
 
    std::cout << "GAME ENGINE" << "\n";
 
-   Engine e(&window, &objectManager);
+   Engine e(window, objectManager);
 
 
    e.loop();

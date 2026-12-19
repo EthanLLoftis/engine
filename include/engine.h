@@ -14,7 +14,5 @@ class Engine {
 
     void loop();
 
-    void handleUserInput(sf::Transformable * player);
-
-    bool projOutBounds(Projectile proj);
+    void handleInput(sf::Transformable& player);
 };

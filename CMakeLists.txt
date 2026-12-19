@@ -15,6 +15,7 @@ target_sources(enginelib
         src/engine.cpp
         src/character.cpp
         src/enemy.cpp
+        src/objectManager.cpp
     PUBLIC
         FILE_SET HEADERS
         BASE_DIRS
