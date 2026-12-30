@@ -1,16 +1,17 @@
 #pragma once
 #include "character.h"
 #include "objectManager.h"
+#include "renderer.h"
 
 #include <SFML/Graphics.hpp>
 
 class Engine {
   private:
-    sf::RenderWindow& _window;
+    SFMLRenderer& _renderer;
     ObjectManager& _objectManager;
 
   public:
-    Engine(sf::RenderWindow& window, ObjectManager& objectManager);
+    Engine(SFMLRenderer& renderer, ObjectManager& objectManager);
 
     void loop();
 

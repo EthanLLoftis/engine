@@ -3,7 +3,7 @@
 #include <SFML/Graphics.hpp>
 #include "gameObject.h"
 
-class Enemy : public GameObject {
+class Enemy : public IGameObject {
     private:
         sf::RenderWindow& _window;
 

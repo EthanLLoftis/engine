@@ -5,7 +5,7 @@
 
 #include "gameObject.h"
 
-class Character : public GameObject {
+class Character : public IGameObject {
     private:
     sf::RenderWindow& _window;
 
@@ -17,7 +17,7 @@ class Character : public GameObject {
         void draw();
 };
 
-class Projectile : public GameObject {
+class Projectile : public IGameObject {
     private:
     sf::RenderWindow& _window;
 

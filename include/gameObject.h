@@ -3,8 +3,8 @@
 #include <SFML/Graphics.hpp>
 
 // abstract class that all game object will inherit.
-class GameObject {
+class IGameObject {
     public:
-        virtual ~GameObject() = default; 
+        virtual ~IGameObject() = default; 
         virtual void draw() = 0;
 };
